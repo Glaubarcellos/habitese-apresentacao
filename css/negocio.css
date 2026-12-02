@@ -1,0 +1,629 @@
+/* Habitese v2 — módulo Negócio (pacotes, crescimento, ferramentas, roteiro). Prefixo ng-.
+   Cor: menta = máquina e resultado; âmbar = gente (revisar, decidir). Série do gráfico: receita em azul, lucro em menta. */
+
+/* ---------- comum ---------- */
+.ng-v{--ng-rec:var(--sky);--ng-luc:var(--accent);--ng-var:var(--sky);--ng-fix:var(--faint);--ng-imp:var(--crit)}
+.ng-head{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.ng-head>div:first-child{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ng-rodape{color:var(--faint);max-width:none;line-height:1.7}
+.ng-rodape .est{border-color:var(--faint)}
+.ng-cap{font-size:.88rem;color:var(--muted);max-width:none}
+.ng-sub{font-size:.84rem;color:var(--muted)}
+.ng-sec-h{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.ng-sec-h p{color:var(--muted);font-size:.95rem}
+.ng-sec-h2{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.ng-chips button{padding:5px 12px;font-size:.84rem;display:inline-flex;align-items:center;gap:6px;background:var(--surface-2)}
+.ng-chips button b{font-weight:700;font-variant-numeric:tabular-nums}
+.ng-chips-sm button{padding:3px 10px;font-size:.76rem}
+.ng-chips-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ng-chips-3 button{flex-direction:column;align-items:flex-start;gap:0;border-radius:12px;padding:7px 10px;font-size:.76rem;line-height:1.25;min-width:0}
+.ng-chips-3 button b{font:800 1rem var(--display)}
+.ng-det summary{cursor:pointer;font-weight:600;font-size:.86rem;color:var(--muted);padding:4px 0}
+.ng-det summary:hover{color:var(--text)}
+.ng-det ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.ng-det li{font-size:.84rem;color:var(--muted)}
+.ng-det .tw{margin-top:10px}
+.ng-lnk{background:none;border:0;padding:2px 0;color:var(--accent);font-weight:600;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;align-self:flex-start}
+.ng-lnk:hover{text-decoration:underline}
+.ng-sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.ng-c-var{background:var(--ng-var);color:var(--bg)} .ng-c-fix{background:var(--ng-fix);color:var(--text)}
+.ng-c-imp{background:var(--ng-imp);color:var(--bg)} .ng-c-luc{background:var(--ng-luc);color:var(--on-accent)}
+.ng-c-vazio{background:var(--surface-3)}
+.ng-miss{visibility:hidden}
+.ng-v [hidden]{display:none!important}
+.ng-kb{animation:ng-kb 7s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes ng-kb{from{transform:scale(1.02)}to{transform:scale(1.16) translateX(-2%)}}
+.ng-v .media img,.ng-v .media video,.ng-pair img,.ng-pair video{width:100%;height:100%;object-fit:cover}
+.ng-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;height:100%;background:var(--bg)}
+.ng-pair>div{position:relative;overflow:hidden;min-height:0;background:linear-gradient(135deg,var(--surface-3),var(--surface-2))}
+.ng-pair span{position:absolute;left:6px;bottom:6px;font:500 .58rem var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:99px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--text)}
+.ng-pair>div:last-child span{background:var(--accent);color:var(--on-accent)}
+.ng-inp{position:relative;display:inline-flex;align-items:center}
+.ng-inp input{padding-right:28px}
+.ng-inp i{position:absolute;right:10px;font-style:normal;color:var(--muted);pointer-events:none}
+.ng-leg-i{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.ng-sw-m{background:var(--accent)} .ng-sw-h{background:var(--human)}
+.ng-v input[type=number]{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* ---------- 1. pacotes e margem ---------- */
+.ng-sim{display:grid;grid-template-columns:minmax(300px,352px) minmax(0,1fr);gap:20px;align-items:start}
+.ng-ctl,.ng-out{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ng-pks{display:flex;flex-direction:column;gap:10px}
+.ng-pk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;transition:border-color .22s ease,opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.ng-pk:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 42%,transparent)}
+.ng-pk-dest{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.ng-pk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ng-pk-preco{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.ng-pk-preco b{font:800 1.2rem var(--display);color:var(--text)}
+.ng-pk-res{font-size:.82rem;color:var(--muted);line-height:1.35}
+.ng-pk-eco{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--muted)}
+.ng-pk-eco b{color:var(--text);font-weight:600;white-space:nowrap}
+.ng-pk-bar{display:flex;gap:2px;height:4px}
+.ng-pk-bar i{border-radius:99px;min-width:3px}
+.ng-pk-bar i:first-child{background:var(--ng-var)} .ng-pk-bar i:last-child{background:var(--ng-luc)}
+.ng-pk-zero .ng-pk-top h3,.ng-pk-zero .ng-pk-preco b{color:var(--muted)}
+.ng-sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ng-sl output{font-size:.8rem;color:var(--muted);min-width:96px;text-align:right;white-space:nowrap}
+.ng-sl output b{font:800 1.4rem/1 var(--display);color:var(--text);font-variant-numeric:tabular-nums}
+.ng-v input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:none;cursor:pointer;margin:0}
+.ng-v input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--accent) var(--p,50%),var(--surface-3) var(--p,50%))}
+.ng-v input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--text);border:3px solid var(--accent);margin-top:-7px;box-shadow:0 2px 8px color-mix(in srgb,var(--bg) 60%,transparent);transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease}
+.ng-v input[type=range]:hover::-webkit-slider-thumb,.ng-v input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14);box-shadow:0 0 0 6px var(--accent-bg)}
+.ng-v input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--surface-3)}
+.ng-v input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--accent)}
+.ng-v input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--text);border:3px solid var(--accent);transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease}
+.ng-v input[type=range]:hover::-moz-range-thumb,.ng-v input[type=range]:active::-moz-range-thumb{transform:scale(1.14);box-shadow:0 0 0 6px var(--accent-bg)}
+.ng-v input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.ng-prem{gap:16px}
+.ng-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ng-f>label,.ng-lab{font-weight:600;font-size:.88rem}
+.ng-f small{font-size:.76rem;color:var(--muted);line-height:1.4}
+.ng-f .ng-sl output{min-width:58px}
+.ng-f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ng-f2 .ng-inp input{width:100%}
+.ng-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);align-self:flex-start;overflow:hidden}
+.ng-step button{border:0;background:none;width:38px;height:40px;font-size:1.15rem;cursor:pointer;color:var(--muted)}
+.ng-step button:hover{background:var(--surface-3);color:var(--text)}
+.ng-step output{min-width:32px;text-align:center;font:800 1.15rem var(--display)}
+.ng-est{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:none}
+.ng-est .est{color:var(--text);font-weight:600}
+
+.ng-res{padding:0;gap:0;overflow:hidden}
+.ng-res-grid{display:grid;grid-template-columns:1fr 1.04fr 1.16fr}
+.ng-col{padding:20px 20px;display:flex;flex-direction:column;gap:5px;min-width:0;border-right:1px solid var(--line)}
+.ng-col:last-child{border-right:0}
+.ng-col .mono{margin-bottom:4px}
+.ng-big{font:800 clamp(1.9rem,2.9vw,2.5rem)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.ng-acc{color:var(--accent)}
+.ng-neg,.ng-neg b{color:var(--crit)!important}
+.ng-col .ng-cap b{color:var(--text)}
+.ng-prod{margin-top:auto;padding-top:12px;display:flex;align-items:baseline;gap:8px;font-size:.84rem;color:var(--muted)}
+.ng-prod b{font:800 1.5rem/1 var(--display);color:var(--text);font-variant-numeric:tabular-nums}
+.ng-led{margin:0;display:flex;flex-direction:column}
+.ng-led>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ng-led>div:last-child{border-bottom:0}
+.ng-led dt{font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ng-led dd{margin:0;font:700 1.2rem/1.1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ng-col-sobra{background:linear-gradient(160deg,var(--accent-bg),transparent 70%)}
+.ng-socio{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:2px;border-top:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+.ng-socio b{font:800 clamp(1.7rem,2.6vw,2.2rem)/1.05 var(--display);font-variant-numeric:tabular-nums;color:var(--accent-2);white-space:nowrap}
+.ng-socio span{font-size:.84rem;color:var(--muted)}
+.ng-cem{border-top:1px solid var(--line);padding:16px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.ng-cem-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ng-cem-bar{display:flex;gap:2px;height:28px}
+.ng-cem-bar span{border-radius:4px;min-width:3px;overflow:visible;display:flex;align-items:center;transition:flex-grow .25s}
+.ng-cem-bar b{font-size:.8rem;font-weight:700;padding:0 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ng-cem-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted)}
+.ng-cem-leg span{display:inline-flex;align-items:center;gap:6px}
+.ng-cem-leg b{color:var(--text);font-variant-numeric:tabular-nums}
+
+.ng-cc{gap:12px}
+.ng-cc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ng-cc-h>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
+.ng-hip{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.ng-hip label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.ng-hip input{width:96px}
+.ng-hip .pill{margin-bottom:9px}
+.ng-hip .ng-inp{align-self:flex-start}
+.ng-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);align-items:center}
+.ng-leg span{display:inline-flex;align-items:center;gap:6px}
+.ng-leg-u{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase}
+.ng-lk{display:inline-block;width:14px;height:3px;border-radius:2px;flex:none}
+.ng-lk-rec{background:var(--ng-rec)} .ng-lk-luc{background:var(--ng-luc)}
+.ng-chart{position:relative;width:100%;min-height:236px;touch-action:pan-y;border-radius:8px;cursor:crosshair}
+.ng-chart svg{display:block;max-width:none}
+.ng-grid{stroke:var(--line);stroke-width:1} .ng-zero{stroke:var(--faint)}
+.ng-chart .ng-tk{fill:var(--muted);font:500 11px var(--body);font-variant-numeric:tabular-nums}
+.ng-ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ng-ln-rec{stroke:var(--ng-rec)} .ng-ln-luc{stroke:var(--ng-luc)}
+.ng-area{fill:var(--ng-luc);opacity:.1}
+.ng-pt{stroke:var(--surface);stroke-width:2} .ng-pt-rec{fill:var(--ng-rec)} .ng-pt-luc{fill:var(--ng-luc)}
+.ng-fim{fill:var(--text);font:700 12px var(--body);font-variant-numeric:tabular-nums}
+.ng-cross line{stroke:var(--muted);stroke-width:1}
+.ng-draw .ng-ln{stroke-dasharray:1;stroke-dashoffset:1;animation:ng-traco 1.1s cubic-bezier(.4,0,.2,1) forwards}
+.ng-draw .ng-area,.ng-draw>.ng-pt,.ng-draw .ng-fim{animation:ng-surge .45s .85s both}
+@keyframes ng-traco{to{stroke-dashoffset:0}}
+@keyframes ng-surge{from{opacity:0}}
+.ng-tip{position:absolute;top:6px;z-index:2;background:var(--surface-3);border:1px solid var(--line);border-radius:10px;padding:8px 11px;pointer-events:none;font-size:.82rem;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow);white-space:nowrap}
+.ng-tip[hidden]{display:none}
+.ng-tip div{display:flex;align-items:center;gap:7px}
+.ng-tip b{font-variant-numeric:tabular-nums} .ng-tip div span{color:var(--muted)}
+.ng-m12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.ng-m12 div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ng-m12 b{font:800 1.2rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.ng-tab td,.ng-tab th{padding:7px 12px;font-size:.86rem;text-align:right}
+.ng-tab td:first-child,.ng-tab th:first-child{text-align:left}
+
+.ng-garg{gap:14px}
+.ng-todo{display:grid;grid-template-columns:1fr 1.25fr 1fr}
+.ng-td{display:flex;flex-direction:column;gap:6px;padding:0 20px;border-right:1px solid var(--line);min-width:0;align-items:flex-start}
+.ng-td:first-child{padding-left:0} .ng-td:last-child{border-right:0;padding-right:0}
+.ng-td>b{font:800 1.45rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.ng-td p{font-size:.86rem;color:var(--muted)}
+.ng-td .pill{white-space:normal;border-radius:12px;text-align:left}
+.ng-td-h .mono{color:var(--human)}
+.ng-alerta>b{color:var(--human)}
+.ng-med{position:relative;height:38px;width:100%;margin-top:2px}
+.ng-med::before{content:"";position:absolute;left:0;right:0;top:6px;height:8px;border-radius:99px;background:var(--surface-3)}
+.ng-med>i{position:absolute;top:6px;height:8px;border-radius:99px;background:var(--human);transition:left .25s,width .25s}
+.ng-med em{position:absolute;top:1px;width:1px;height:18px;background:var(--muted)}
+.ng-med em span{position:absolute;top:21px;left:0;transform:translateX(-50%);font:500 .6rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ng-med em:last-child span{transform:translateX(-78%)}
+
+.ng-anc{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.ng-anc-a,.ng-anc-b{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ng-anc h3{font-size:1.35rem;max-width:26ch}
+.ng-anc-bars{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.ng-ab{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem;color:var(--muted)}
+.ng-ab>div{display:flex;gap:2px;height:14px}
+.ng-ab i{display:block;height:100%}
+.ng-ab-r{background:var(--muted)} .ng-ab-x{background:var(--faint);border-radius:0 4px 4px 0}
+.ng-ab-n i{background:var(--accent);border-radius:0 4px 4px 0}
+.ng-ab b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:64px}
+.ng-ab-n span{color:var(--text);font-weight:600}
+.ng-anc-l{margin:0;display:flex;flex-direction:column}
+.ng-anc-l div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.ng-anc-l dt{color:var(--muted)} .ng-anc-l dd{margin:0;font-weight:600;text-align:right}
+.ng-src{font-size:.74rem;color:var(--faint);line-height:1.5}
+
+.ng-fixa{display:none}
+@media (max-width:1080px){
+  .ng-sim{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .ng-pks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-ctl,.ng-out{display:contents}
+  .ng-res{order:1} .ng-pks{order:2} .ng-prem{order:3} .ng-cc{order:4} .ng-garg{order:5}
+  .ng-fixa{display:flex;position:sticky;top:calc(var(--topbar-h) + 6px);z-index:20;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;white-space:nowrap;padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--surface-2) 92%,transparent);backdrop-filter:blur(10px);font-size:.72rem;color:var(--muted);box-shadow:var(--shadow)}
+  .ng-fixa b{font:800 .95rem var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+  .ng-anc{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .ng-head .btn{width:100%}
+  .ng-head .row{width:100%}
+  .ng-head .btn.ghost{width:auto;flex:1}
+  .ng-pks{grid-template-columns:minmax(0,1fr)}
+  .ng-res-grid{grid-template-columns:minmax(0,1fr)}
+  .ng-col{border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  .ng-col:last-child{border-bottom:0}
+  .ng-cem{padding:14px 16px 16px}
+  .ng-prod{margin-top:6px}
+  .ng-todo{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ng-td{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .ng-td:last-child{border-bottom:0;padding-bottom:0}
+  .ng-m12{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-ab{grid-template-columns:88px minmax(0,1fr) auto}
+  .ng-anc-l div{flex-direction:column;gap:1px}
+  .ng-anc-l dd{text-align:left}
+  .ng-leg-u{margin-left:0;flex-basis:100%}
+}
+
+/* ---------- 2. crescimento ---------- */
+.ng-fw-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.ng-fw{position:relative;width:100%;aspect-ratio:600/460;max-width:600px}
+.ng-fw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ng-fw-trilho{fill:none;stroke:var(--surface);stroke-width:34}
+.ng-arc{fill:none;stroke:var(--faint);stroke-width:2.5;stroke-linecap:round;transition:stroke .3s,stroke-width .3s}
+.ng-arc.on{stroke:var(--accent);stroke-width:4.5;stroke-dasharray:7 7;animation:ng-corre 1s linear infinite}
+@keyframes ng-corre{to{stroke-dashoffset:-14}}
+.ng-no{position:absolute;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;padding:0;display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.ng-no i{font:800 1.25rem var(--display);font-style:normal}
+.ng-no span{position:absolute;font-weight:600;font-size:.86rem;color:var(--muted);white-space:nowrap;transition:color .25s;pointer-events:none}
+.ng-no-c span{bottom:calc(100% + 7px);left:50%;transform:translateX(-50%)}
+.ng-no-b span{top:calc(100% + 7px);left:50%;transform:translateX(-50%)}
+.ng-no-d span{left:calc(100% + 9px);top:50%;transform:translateY(-50%)}
+.ng-no-e span{right:calc(100% + 9px);top:50%;transform:translateY(-50%)}
+.ng-no:hover{border-color:var(--accent);color:var(--text)}
+.ng-no.ng-no-h:hover{border-color:var(--human)}
+.ng-no.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 0 7px var(--accent-bg)}
+.ng-no.ng-no-h.on{background:var(--human);border-color:var(--human);color:var(--on-human);box-shadow:0 0 0 7px var(--warn-bg)}
+.ng-no.on span{color:var(--text)}
+.ng-fw-volta{position:absolute;left:17%;top:13%;color:var(--muted)}
+.ng-fw-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;text-align:center;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.ng-fw-centro b{font:800 clamp(1rem,2vw,1.35rem)/1.1 var(--display)}
+.ng-fw-det{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:center;min-height:320px}
+.ng-fw-txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start;animation:ng-entra .35s both}
+.ng-fw-txt h3{font-size:1.5rem}
+.ng-fw-txt p{color:var(--muted)}
+.ng-fw-laco{display:flex;align-items:center;gap:6px;color:var(--accent)!important;font-weight:600;font-size:.9rem}
+@keyframes ng-entra{from{opacity:.2;transform:translateY(6px)}}
+.ng-cena{width:250px;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--surface-2);animation:ng-entra .35s both;position:relative}
+.ng-cena-zap,.ng-cena-chat{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px;background:var(--surface)}
+.ng-bolha{background:var(--surface-3);border-radius:4px 14px 14px 14px;padding:6px;display:flex;flex-direction:column;gap:6px;max-width:86%}
+.ng-bolha p{font-size:.74rem;padding:0 4px 3px;line-height:1.35}
+.ng-mini-v{aspect-ratio:9/12}
+.ng-mini-v em,.ng-cn-col .media em{position:absolute;left:6px;bottom:6px;font:500 .56rem var(--mono);font-style:normal;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--bg) 76%,transparent);color:var(--text)}
+.ng-b-in,.ng-b-out{font-size:.8rem;line-height:1.35;padding:8px 11px;max-width:88%}
+.ng-b-in{background:var(--surface-3);border-radius:4px 14px 14px 14px;align-self:flex-start}
+.ng-b-out{background:var(--brand-deep);color:var(--text);border-radius:14px 4px 14px 14px;align-self:flex-end}
+.ng-cena-post{display:flex;flex-direction:column;background:var(--surface)}
+.ng-cena-post .media{flex:1;border-radius:0;min-height:0}
+.ng-cena-post .media em{position:absolute;left:8px;top:8px;font-style:normal;font-size:.66rem;background:color-mix(in srgb,var(--bg) 76%,transparent);color:var(--text)}
+.ng-post-h{display:flex;align-items:center;padding:8px 10px;gap:0;font-size:.7rem;min-width:0}
+.ng-post-h i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 .56rem var(--body);font-style:normal;flex:none;border:2px solid var(--surface)}
+.ng-post-h i:first-child{background:var(--sky);color:var(--bg)}
+.ng-post-h i:nth-child(2){background:var(--accent);color:var(--on-accent);margin-left:-8px}
+.ng-post-h span{margin-left:8px;color:var(--muted);line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.ng-post-h span b{color:var(--text)}
+.ng-cena-pk{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px;background:linear-gradient(160deg,var(--warn-bg),var(--surface) 65%)}
+.ng-cena-pk b{font:800 2.2rem/1 var(--display)}
+.ng-cena-pk>span:not(.mono){font-size:.8rem;color:var(--muted)}
+.ng-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}
+.ng-fotos .media{aspect-ratio:1;border-radius:6px}
+
+.ng-args{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ng-arg{display:flex;flex-direction:column;gap:4px;padding:18px 16px;text-decoration:none;border-right:1px solid var(--line);transition:background .2s}
+.ng-arg:last-child{border-right:0}
+.ng-arg:hover{background:var(--surface)}
+.ng-arg b{font:800 clamp(1.6rem,2.6vw,2.2rem)/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.ng-arg span{font-size:.84rem;color:var(--muted);line-height:1.35}
+.ng-arg small{margin-top:auto;padding-top:6px;font-size:.72rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
+
+.ng-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.ng-dia{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ng-dia header{display:flex;flex-direction:column;gap:1px}
+.ng-dia header b{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ng-dia header span{font-weight:700;font-size:.92rem;line-height:1.2;min-height:2.4em}
+.ng-dia p{font-size:.78rem;color:var(--muted);line-height:1.4}
+.ng-tile{aspect-ratio:4/5;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:var(--surface-2);position:relative}
+.ng-tile>.media,.ng-tile>div{height:100%;border-radius:0}
+.ng-t-fila{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:10px;background:var(--surface)}
+.ng-t-fila>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.ng-t-fila .media{width:30px;height:30px;border-radius:6px}
+.ng-t-fila span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.ng-t-fila b{font:500 .64rem var(--mono)}
+.ng-t-fila i{display:block;height:4px;border-radius:9px;background:var(--surface-3);position:relative;overflow:hidden}
+.ng-t-fila i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--accent);border-radius:9px}
+.ng-t-fila em{grid-column:2;font:500 .6rem var(--mono);font-style:normal;color:var(--muted);margin-top:-4px}
+.ng-t-dica img,.ng-t-of img{filter:brightness(.7) saturate(.85)}
+.ng-t-dica>div,.ng-t-of>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:10px;height:auto;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 94%,transparent) 30%,color-mix(in srgb,var(--bg) 20%,transparent) 80%)}
+.ng-t-dica b,.ng-t-of b{font:800 1.02rem/1.08 var(--display);color:var(--text)}
+.ng-t-dica span{font:500 .56rem var(--mono);color:var(--accent-2)}
+.ng-t-of span{font-size:.72rem;color:var(--text)}
+.ng-t-of i,.ng-ad-f i{font-style:normal;font-weight:700;font-size:.66rem;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:5px 9px;display:inline-flex;align-items:center;gap:5px;align-self:flex-start;white-space:nowrap}
+.ng-t-goo{background:var(--text);color:var(--bg);padding:11px 10px;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.ng-t-goo span{font-size:.58rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng-t-goo b{font-size:.8rem;line-height:1.2;color:var(--brand-deep)}
+.ng-t-goo p{font-size:.66rem;line-height:1.35;opacity:.8;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ng-t-venc .pill{position:absolute;left:7px;top:7px;font-size:.62rem;background:var(--accent);color:var(--on-accent)}
+.ng-t-venc em{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-style:normal;font-size:.64rem;line-height:1.3;color:var(--text);background:linear-gradient(to top,color-mix(in srgb,var(--bg) 88%,transparent),transparent)}
+.ng-t-venc em b{font-size:.84rem}
+
+.ng-cns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ng-cn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);align-items:center}
+.ng-cn-v{min-width:0}
+.ng-cn-t{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ng-cn-t h3{font-size:1.12rem}
+.ng-cn-t p{font-size:.9rem;color:var(--muted)}
+.ng-regra{border-top:1px solid var(--line);padding-top:9px;margin-top:3px;font-size:.84rem!important;color:var(--text)!important}
+.ng-regra b{display:block;font:500 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.ng-cn-ad{display:flex;flex-direction:column;gap:8px}
+.ng-cn-troca{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);flex-wrap:wrap}
+.ng-cn-troca s{color:var(--crit)} .ng-cn-troca b{color:var(--accent)}
+.ng-ad,.ng-cn-col{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.ng-ad-h{display:flex;align-items:center;gap:8px;padding:7px 9px}
+.ng-ad-h i{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 .66rem var(--display);font-style:normal;flex:none}
+.ng-ad-h span{display:flex;flex-direction:column;line-height:1.15;font-size:.72rem}
+.ng-ad-h small{font-size:.6rem;color:var(--muted)}
+.ng-ad .media{height:104px;border-radius:0}
+.ng-ad-f{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 9px 9px}
+.ng-ad-f span{font-size:.72rem;font-weight:700;line-height:1.2}
+.ng-ad-f i{align-self:stretch;justify-content:center}
+.ng-cn-col .media{height:150px;border-radius:0}
+.ng-cn-ind{display:flex;flex-direction:column;gap:8px}
+.ng-cupom{border:1.5px dashed var(--accent);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--accent-bg)}
+.ng-cupom b{font:800 1.05rem/1.15 var(--display)}
+.ng-cupom2{border-color:var(--line);background:var(--surface-2)}
+.ng-cn-ind code{font:400 .66rem var(--mono);color:var(--muted);background:var(--surface-2);padding:5px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng-cn-ass{display:flex;flex-direction:column;gap:8px}
+.ng-cn-ass .media{height:128px}
+.ng-cn-ass .media span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--text)}
+.ng-cn-ass .media span svg{color:var(--accent)}
+.ng-rod{background:var(--text);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:.62rem;display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.ng-rod b{color:var(--brand-deep)}
+
+.ng-fu{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:32px;align-items:center;flex-direction:unset}
+.ng-fu-a{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ng-fu-a p{color:var(--muted);font-size:.92rem}
+.ng-fu-a label{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:10px;font-weight:600;font-size:.88rem}
+.ng-fu-a label .pill{font-size:.66rem;margin-left:4px;vertical-align:middle;font-style:normal}
+.ng-fu-a .ng-inp input{width:100%}
+.ng-fu-b{display:flex;flex-direction:column;gap:14px;min-width:0;align-items:flex-start}
+.ng-fu-b>div{width:100%;display:flex;flex-direction:column;gap:10px}
+.ng-fu-b small{font-size:.78rem;color:var(--muted)}
+.ng-fu-r{display:grid;grid-template-columns:190px minmax(0,1fr) 62px;gap:12px;align-items:center}
+.ng-fu-r>span{font-weight:600;font-size:.9rem;display:flex;flex-direction:column;line-height:1.25}
+.ng-fu-r small{font-weight:400}
+.ng-fu-r>div{height:22px;border-left:1px solid var(--line)}
+.ng-fu-r i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .3s}
+.ng-fu-m{background:var(--accent)} .ng-fu-h{background:var(--human)}
+.ng-fu-r>b{font:800 1.5rem/1 var(--display);font-variant-numeric:tabular-nums;text-align:right}
+
+@media (min-width:1241px) and (max-width:1400px){.ng-fw-det{grid-template-columns:minmax(0,1fr) 210px}.ng-cena{width:210px}}
+@media (max-width:1240px){
+  .ng-cns{grid-template-columns:minmax(0,1fr)}
+  .ng-fw-wrap{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .ng-fw-det{width:100%;max-width:640px}
+}
+@media (max-width:1080px){
+  .ng-args{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ng-arg{border-bottom:1px solid var(--line)}
+  .ng-sem{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:calc(-1 * clamp(16px,3vw,40px));padding-right:clamp(16px,3vw,40px)}
+  .ng-dia{flex:0 0 172px;scroll-snap-align:start}
+  .ng-fu{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:640px){
+  .ng-no{width:46px;height:46px}
+  .ng-no i{font-size:1.05rem}
+  .ng-no span{font-size:.74rem}
+  .ng-no-d span,.ng-no-e span{white-space:normal;width:58px;line-height:1.15}
+  .ng-no-d span{left:calc(100% + 5px)} .ng-no-e span{right:calc(100% + 5px);text-align:right}
+  .ng-fw-volta{font-size:.56rem;left:10%;top:10%}
+  .ng-fw-det{grid-template-columns:minmax(0,1fr);min-height:0;gap:14px}
+  .ng-fw-txt h3{font-size:1.25rem}
+  .ng-cena{width:100%;aspect-ratio:16/11}
+  .ng-cena-zap .ng-bolha{max-width:52%}
+  .ng-mini-v{aspect-ratio:1}
+  .ng-args{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-arg{padding:14px 12px}
+  .ng-arg:nth-child(2n){border-right:0}
+  .ng-arg:last-child{grid-column:1/-1;border-bottom:0}
+  .ng-cn{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ng-cn-v{max-width:none}
+  .ng-ad .media{height:150px}.ng-cn-col .media{height:200px}.ng-cn-ass .media{height:170px}
+  .ng-fu-r{grid-template-columns:minmax(0,1fr) 62px;gap:6px 12px}
+  .ng-fu-r>span{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .ng-fu-b .btn{width:100%}
+}
+
+/* ---------- 3. ferramentas ---------- */
+.ng-fe-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ng-fe-k{display:flex;flex-direction:column;gap:6px;padding:20px 24px 20px 0;min-width:0}
+.ng-fe-k2{border-left:1px solid var(--line);padding:20px 0 20px 24px}
+.ng-fe-k>b{font:800 clamp(2.4rem,4.4vw,3.4rem)/1 var(--display);letter-spacing:-.02em}
+.ng-fe-k>b small{font:600 1rem var(--body);color:var(--muted);letter-spacing:0}
+.ng-fe-k>span{color:var(--muted);font-size:.95rem;max-width:44ch}
+.ng-fx-bar{display:flex;gap:2px;height:12px;margin-top:8px}
+.ng-fx-bar i{border-radius:3px;min-width:3px}
+.ng-fx-0{background:var(--sky)} .ng-fx-1{background:var(--accent-2)} .ng-fx-2{background:var(--muted)} .ng-fx-3{background:var(--accent)}
+.ng-fx-leg{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:.8rem;color:var(--muted)}
+.ng-fx-leg span{display:inline-flex;align-items:center;gap:6px}
+.ng-fx-leg b{color:var(--text);font-variant-numeric:tabular-nums}
+
+.ng-arq{container-type:inline-size;gap:12px}
+.ng-arq .ng-sec-h{margin-bottom:2px}
+.ng-dg{width:100%;height:auto;display:block}
+.ng-dg-a{display:none;max-width:420px;margin:0 auto}
+@container (max-width:780px){.ng-dg-l{display:none}.ng-dg-a{display:block}}
+.ng-z{stroke-width:1.5}
+.ng-z-srv{fill:color-mix(in srgb,var(--sky) 6%,transparent);stroke:color-mix(in srgb,var(--sky) 38%,var(--line))}
+.ng-z-gpu{fill:var(--accent-bg);stroke:color-mix(in srgb,var(--accent) 55%,var(--line));stroke-dasharray:7 6}
+.ng-z-t{fill:var(--text);font:700 13px var(--body)}
+.ng-z-s{fill:var(--muted);font:400 12px var(--body)}
+.ng-e{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 6;animation:ng-fluxo 1.1s linear infinite}
+@keyframes ng-fluxo{to{stroke-dashoffset:-11}}
+.ng-nd{cursor:pointer;outline:none}
+.ng-nd rect{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5;transition:fill .2s,stroke .2s}
+.ng-nd-g rect{fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.ng-nd-h rect{fill:var(--warn-bg);stroke:var(--human)}
+.ng-nd-t{fill:var(--text);font:700 13.5px var(--body)}
+.ng-nd-s{fill:var(--muted);font:400 11.5px var(--body)}
+.ng-nd:hover rect,.ng-nd:focus-visible rect,.ng-nd.sel rect{stroke:var(--accent);stroke-width:2}
+.ng-nd.on rect{fill:var(--accent);stroke:var(--accent)}
+.ng-nd.on text{fill:var(--on-accent)}
+.ng-nd-h:hover rect,.ng-nd-h:focus-visible rect,.ng-nd-h.sel rect{stroke:var(--human)}
+.ng-nd-h.on rect{fill:var(--human);stroke:var(--human)}
+.ng-nd-h.on text{fill:var(--on-human)}
+
+.ng-fe-t td{font-size:.9rem;padding:10px 14px;transition:background .4s}
+.ng-fe-t td:first-child{color:var(--muted);white-space:nowrap}
+.ng-fe-n{font-weight:700}
+.ng-fe-n a{text-decoration:none;display:inline-flex;align-items:baseline;gap:5px}
+.ng-fe-n a:hover{color:var(--accent);text-decoration:underline}
+.ng-fe-n a svg{color:var(--muted);flex:none}
+.ng-fe-c{color:var(--muted);font-size:.86rem}
+.ng-fe-s{white-space:nowrap;min-width:108px}
+.ng-fe-s span{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;font-weight:600;font-size:.86rem}
+.ng-fe-s span svg{color:var(--human)}
+.ng-fe-s i{display:block;height:3px;border-radius:9px;background:var(--surface-3);margin-top:5px;position:relative;overflow:hidden}
+.ng-fe-s i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--muted);border-radius:9px}
+.ng-fe-o{color:var(--muted);font-size:.86rem}
+tr.ng-hit td{background:var(--accent-bg)}
+tr.ng-hit td:first-child{box-shadow:inset 3px 0 0 var(--accent);color:var(--text)}
+
+.ng-gpu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;flex-direction:unset}
+.ng-gpu-a{display:flex;flex-direction:column;gap:8px}
+.ng-gpu-a p{color:var(--muted);font-size:.92rem}
+.ng-gpu-a p b{color:var(--text)}
+.ng-gpu-b{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ng-gp{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:.88rem}
+.ng-gp>span{font-weight:600}
+.ng-gp>div{height:12px;border-left:1px solid var(--line)}
+.ng-gp i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.ng-gp b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ng-gp small{grid-column:3;color:var(--muted);font-size:.74rem;text-align:right;margin-top:-4px;white-space:nowrap}
+@media (max-width:860px){
+  .ng-fe-top{grid-template-columns:minmax(0,1fr)}
+  .ng-fe-k{padding:16px 0}
+  .ng-fe-k2{border-left:0;border-top:1px solid var(--line);padding:16px 0}
+  .ng-gpu{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ng-fe-tw{border:0;background:none;overflow:visible}
+  .ng-fe-t,.ng-fe-t tbody{display:block}
+  .ng-fe-t thead{display:none}
+  .ng-fe-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);margin-bottom:8px}
+  .ng-fe-t td{padding:0;border:0;display:block}
+  .ng-fe-t td:first-child{grid-column:1/-1;font:500 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:normal}
+  .ng-fe-t td.ng-fe-n{grid-column:1;font-size:1rem}
+  .ng-fe-t td.ng-fe-s{grid-column:2;grid-row:2;min-width:0;text-align:right}
+  .ng-fe-s i{display:none}
+  .ng-fe-t td:nth-child(3),.ng-fe-t td.ng-fe-o{grid-column:1/-1}
+  tr.ng-hit{border-color:var(--accent)!important}
+  tr.ng-hit td{background:none}
+  tr.ng-hit td:first-child{box-shadow:none;color:var(--accent)}
+}
+@media (max-width:520px){.ng-gp{grid-template-columns:minmax(0,1fr) auto}.ng-gp>div{grid-column:1/-1;grid-row:2}.ng-gp b{grid-column:2;grid-row:1}.ng-gp small{grid-column:1/-1;text-align:left;margin-top:0}}
+
+/* ---------- 4. roteiro e riscos ---------- */
+.ng-gt{gap:0;--ng-l:290px}
+.ng-gt-cab,.ng-gt-r{display:grid;grid-template-columns:var(--ng-l) minmax(0,1fr);gap:0 18px}
+.ng-gt-cab>div{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:6px}
+.ng-gt-cab i{font:500 .64rem var(--mono);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center}
+.ng-gt-dep{grid-column:span 2}
+.ng-gt-r{border-bottom:1px solid var(--line);align-items:stretch}
+.ng-gt-l{padding:12px 0;display:flex;flex-direction:row;flex-wrap:wrap;gap:3px 8px;align-items:center;min-width:0}
+.ng-gt-l b{font-weight:700;font-size:.96rem}
+.ng-gt-l small{flex-basis:100%;font-size:.8rem;color:var(--muted);line-height:1.35}
+.ng-gt-l .ng-lnk{font-size:.76rem}
+.ng-gt-t{position:relative;min-height:52px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to right,transparent calc(100% * 9 / 11),color-mix(in srgb,var(--surface-2) 70%,transparent) 0);background-size:calc(100% / 11) 100%,100% 100%}
+.ng-bar{position:absolute;top:50%;height:24px;margin-top:-12px;border-radius:6px;background:var(--surface-3);border:1.5px solid var(--faint);transform-origin:left center}
+.ng-bar em{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-style:normal;font-size:.76rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.ng-bar-c{background:none;border-style:dashed;border-color:var(--faint)}
+.ng-bar-c em{left:auto;right:calc(100% + 8px)}
+.ng-st-agora .ng-bar{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-bg);animation:ng-vivo 1.8s ease-in-out infinite}
+.ng-st-agora .ng-bar em{color:var(--accent)}
+.ng-st-agora .ng-gt-l b{color:var(--accent-2)}
+.ng-st-proximo .ng-bar{background:var(--accent-bg);border-color:var(--accent)}
+.ng-st-proximo .ng-bar em{color:var(--text)}
+@keyframes ng-vivo{50%{box-shadow:0 0 0 9px transparent}}
+.ng-gt-sep{padding:22px 0 10px;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line)}
+.ng-gt-sep p{font-size:.88rem;color:var(--muted);max-width:none}
+.ng-gt-e:last-child{border-bottom:0}
+.ng-esp{position:absolute;top:50%;height:12px;margin-top:-6px;background:var(--sky);border-radius:3px 0 0 3px;transform-origin:left center}
+.ng-esp-x{background:color-mix(in srgb,var(--sky) 38%,transparent);border-radius:0 3px 3px 0}
+.ng-esp-a{background:linear-gradient(to right,color-mix(in srgb,var(--sky) 38%,transparent),transparent);border-radius:0}
+.ng-esp-0{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
+.ng-run .ng-bar,.ng-run .ng-esp:not(.ng-esp-0){animation:ng-cresce .7s cubic-bezier(.2,.7,.2,1) both}
+.ng-run .ng-gt-r:nth-child(n+4) .ng-bar{animation-delay:.12s} .ng-run .ng-gt-r:nth-child(n+6) .ng-bar{animation-delay:.24s}
+@keyframes ng-cresce{from{transform:scaleX(0)}}
+
+.ng-rg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.ng-selos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ng-selo{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--muted);transition:border-color .2s,background .2s,color .2s;min-width:0}
+.ng-selo svg{flex:none}
+.ng-selo span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ng-selo b{color:var(--text);font-size:.9rem;line-height:1.2}
+.ng-selo small{font:500 .62rem var(--mono);letter-spacing:.03em;color:var(--muted);line-height:1.3}
+.ng-selo:hover{border-color:var(--accent)}
+.ng-selo[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.ng-selo:last-child:nth-child(odd){grid-column:1/-1}
+.ng-rg-det{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px;position:sticky;top:calc(var(--topbar-h) + 16px)}
+.ng-rg-m{aspect-ratio:16/9;animation:ng-entra .3s both}
+.ng-rg-creci{position:absolute;left:10px;bottom:10px;font:500 .68rem var(--mono);padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--text);outline:1.5px solid var(--accent)}
+.ng-rg-ia{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--text);outline:1.5px solid var(--accent)}
+.ng-rg-c{aspect-ratio:16/9;border-radius:var(--r-sm);background:var(--surface-2);display:flex;align-items:center;justify-content:center;gap:14px;padding:18px;animation:ng-entra .3s both}
+.ng-rg-c>div{display:flex;flex-direction:column;gap:2px}
+.ng-rg-c small{color:var(--muted);font-size:.8rem}
+.ng-rg-c.ng-cena-chat{flex-direction:column;align-items:flex-start;justify-content:center}
+.ng-rg-ok{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.ng-rg-tg{width:46px;height:26px;border-radius:99px;background:var(--surface-3);border:1.5px solid var(--human);position:relative;flex:none}
+.ng-rg-tg i{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--human)}
+.ng-rg-tg.on{background:var(--accent);border-color:var(--accent)}
+.ng-rg-tg.on i{left:22px;background:var(--on-accent)}
+.ng-rg-tx{display:flex;flex-direction:column;gap:6px}
+.ng-rg-tx p{color:var(--muted);font-size:.94rem}
+
+.ng-dc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ng-dc{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px 18px 16px;border-radius:var(--r);border:1.5px solid color-mix(in srgb,var(--human) 40%,var(--line));background:linear-gradient(170deg,var(--warn-bg),var(--surface) 55%);min-width:0;transition:border-color .2s}
+.ng-dc.ok{border-color:var(--human)}
+.ng-dc-n{width:30px;height:30px;border-radius:50%;background:var(--human);color:var(--on-human);display:grid;place-items:center;font:800 .95rem var(--display)}
+.ng-dc h3{font-size:1.22rem;line-height:1.15}
+.ng-dc p{font-size:.88rem;color:var(--muted)}
+.ng-dc-op{margin-top:auto;padding-top:4px}
+.ng-dc-op button[aria-pressed="true"]{background:var(--human);border-color:var(--human);color:var(--on-human)}
+.ng-dc .ng-lnk{color:var(--human)}
+.ng-dc-f{margin-top:14px}
+@media (max-width:1080px){.ng-gt{--ng-l:230px}.ng-dc-g{grid-template-columns:minmax(0,1fr)}.ng-rg{grid-template-columns:minmax(0,1fr)}.ng-rg-det{position:static}}
+@media (max-width:720px){
+  .ng-gt-cab{grid-template-columns:minmax(0,1fr);position:sticky;top:var(--topbar-h);z-index:5;background:var(--surface);padding-top:6px}
+  .ng-gt-cab>span{display:none}
+  .ng-gt-cab i{font-size:.54rem;letter-spacing:0}
+  .ng-gt-r{grid-template-columns:minmax(0,1fr)}
+  .ng-gt-l{padding:12px 0 2px}
+  .ng-gt-t{min-height:38px}
+  .ng-bar{height:18px;margin-top:-9px}
+  .ng-bar em{font-size:.7rem}
+  .ng-selos{grid-template-columns:minmax(0,1fr)}
+  .ng-dc-f .btn{width:100%}
+}
+
+/* ---------- 5. blocos reais da Fase 0 (governança, ciclo 6, 4 marcas, vetos e compliance) ---------- */
+.ng-gov{gap:16px}
+.ng-gov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ng-gov-k{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);transition:border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.ng-gov-k:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px)}
+.ng-gov-k b{font:800 clamp(1.2rem,2vw,1.5rem)/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--text)}
+.ng-gov-k small{font-size:.76rem;color:var(--muted);line-height:1.35}
+.ng-rigor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.ng-rigor-c{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:13px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);transition:border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.ng-rigor-c:hover{transform:translateY(-2px)}
+.ng-rigor-ok{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.ng-rigor-est{border-color:color-mix(in srgb,var(--human) 35%,var(--line))}
+.ng-rigor-real{border-color:color-mix(in srgb,var(--sky) 38%,var(--line))}
+.ng-rigor-c p{font-size:.84rem;color:var(--muted);line-height:1.45}
+
+.ng-c6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ng-c6-card{display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);transition:border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.ng-c6-card:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 38%,transparent)}
+.ng-c6-n{width:28px;height:28px;border-radius:50%;background:var(--accent-bg);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);display:grid;place-items:center;font:800 .88rem var(--display)}
+.ng-c6-card h3{font-size:1rem;line-height:1.25}
+.ng-c6-card p{font-size:.84rem;color:var(--muted);line-height:1.45}
+
+.ng-marcas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ng-marca{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);transition:border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.ng-marca:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 38%,transparent)}
+.ng-marca-dest{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:linear-gradient(165deg,var(--accent-bg),var(--surface) 60%)}
+.ng-marca-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ng-marca-h h3{font-size:1.12rem}
+.ng-marca p{font-size:.84rem;color:var(--muted);line-height:1.45}
+.ng-marca-f{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);color:var(--accent-2);font-size:.66rem}
+
+.ng-veto-sec{display:flex;flex-direction:column;gap:10px}
+.ng-vetos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ng-veto{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--crit) 32%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--crit) 7%,transparent),var(--surface) 58%);transition:border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.ng-veto:hover{border-color:color-mix(in srgb,var(--crit) 58%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 38%,transparent)}
+.ng-veto-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ng-veto-h h3{font-size:1rem;line-height:1.25}
+.ng-veto p{font-size:.85rem;color:var(--muted);line-height:1.45}
+.ng-veto-ok{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.ng-veto-ok span{font:500 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.ng-veto-ok b{font-size:.84rem;color:var(--text);font-weight:600;line-height:1.35}
+
+.ng-comp{gap:16px}
+.ng-comp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ng-comp-box{display:flex;flex-direction:column;gap:10px;padding:14px 15px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2)}
+.ng-comp-row{display:flex;flex-direction:column;gap:4px;padding-top:9px;border-top:1px solid var(--line)}
+.ng-comp-row:first-of-type{padding-top:2px;border-top:0}
+.ng-comp-row b{font-size:.88rem;color:var(--text)}
+.ng-comp-row code{font:500 .72rem var(--mono);color:var(--accent-2);background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:6px;padding:3px 7px;align-self:flex-start;word-break:break-word}
+.ng-comp-row small{font-size:.78rem;color:var(--muted);line-height:1.4}
+
+.ng-cn,.ng-dc{transition:border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.ng-cn:hover,.ng-dc:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 38%,transparent)}
+
+@media (max-width:1080px){
+  .ng-gov-kpis,.ng-marcas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-rigor,.ng-c6,.ng-comp-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .ng-gov-kpis,.ng-marcas,.ng-vetos{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.ng-arc.on,.ng-e,.ng-st-agora .ng-bar,.ng-kb{animation:none}.ng-pk,.ng-gov-k,.ng-rigor-c,.ng-c6-card,.ng-marca,.ng-veto,.ng-cn,.ng-dc{transition:none;transform:none!important}}

@@ -1,0 +1,423 @@
+{
+  "generated_by": "render3d (Three.js r187 + headless Chrome/SwiftShader + ffmpeg)",
+  "note": "Imagens 3D estilizadas (maquete), sem texto queimado. \"start\" = inicio do crossfade de entrada do ambiente; \"fully_visible\" = fim do crossfade.",
+  "rooms": [
+    {
+      "id": "fachada",
+      "label": "Fachada"
+    },
+    {
+      "id": "sala",
+      "label": "Sala de estar"
+    },
+    {
+      "id": "cozinha",
+      "label": "Cozinha"
+    },
+    {
+      "id": "quarto",
+      "label": "Quarto"
+    },
+    {
+      "id": "banheiro",
+      "label": "Banheiro"
+    },
+    {
+      "id": "varanda",
+      "label": "Varanda"
+    }
+  ],
+  "tour": {
+    "fps": 30,
+    "segment_seconds": 2.667,
+    "crossfade_seconds": 0.4,
+    "total_seconds": 14.0,
+    "tour.mp4": [
+      {
+        "room": "fachada",
+        "start": 0.0,
+        "fully_visible": 0.0,
+        "end": 2.667
+      },
+      {
+        "room": "sala",
+        "start": 2.267,
+        "fully_visible": 2.667,
+        "end": 4.933
+      },
+      {
+        "room": "cozinha",
+        "start": 4.533,
+        "fully_visible": 4.933,
+        "end": 7.2
+      },
+      {
+        "room": "quarto",
+        "start": 6.8,
+        "fully_visible": 7.2,
+        "end": 9.467
+      },
+      {
+        "room": "banheiro",
+        "start": 9.067,
+        "fully_visible": 9.467,
+        "end": 11.733
+      },
+      {
+        "room": "varanda",
+        "start": 11.333,
+        "fully_visible": 11.733,
+        "end": 14.0
+      }
+    ],
+    "tour-wide.mp4": [
+      {
+        "room": "fachada",
+        "start": 0.0,
+        "fully_visible": 0.0,
+        "end": 2.667
+      },
+      {
+        "room": "sala",
+        "start": 2.267,
+        "fully_visible": 2.667,
+        "end": 4.933
+      },
+      {
+        "room": "cozinha",
+        "start": 4.533,
+        "fully_visible": 4.933,
+        "end": 7.2
+      },
+      {
+        "room": "quarto",
+        "start": 6.8,
+        "fully_visible": 7.2,
+        "end": 9.467
+      },
+      {
+        "room": "banheiro",
+        "start": 9.067,
+        "fully_visible": 9.467,
+        "end": 11.733
+      },
+      {
+        "room": "varanda",
+        "start": 11.333,
+        "fully_visible": 11.733,
+        "end": 14.0
+      }
+    ]
+  },
+  "files": [
+    {
+      "file": "foto-fachada.jpg",
+      "type": "image",
+      "kind": "photo",
+      "room": "fachada",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 187716
+    },
+    {
+      "file": "foto-sala.jpg",
+      "type": "image",
+      "kind": "photo",
+      "room": "sala",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 175976
+    },
+    {
+      "file": "foto-cozinha.jpg",
+      "type": "image",
+      "kind": "photo",
+      "room": "cozinha",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 200898
+    },
+    {
+      "file": "foto-quarto.jpg",
+      "type": "image",
+      "kind": "photo",
+      "room": "quarto",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 153285
+    },
+    {
+      "file": "foto-banheiro.jpg",
+      "type": "image",
+      "kind": "photo",
+      "room": "banheiro",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 156726
+    },
+    {
+      "file": "foto-varanda.jpg",
+      "type": "image",
+      "kind": "photo",
+      "room": "varanda",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 196020
+    },
+    {
+      "file": "thumb-fachada.jpg",
+      "type": "image",
+      "kind": "thumb",
+      "room": "fachada",
+      "width": 480,
+      "height": 320,
+      "bytes": 30048
+    },
+    {
+      "file": "thumb-sala.jpg",
+      "type": "image",
+      "kind": "thumb",
+      "room": "sala",
+      "width": 480,
+      "height": 320,
+      "bytes": 24372
+    },
+    {
+      "file": "thumb-cozinha.jpg",
+      "type": "image",
+      "kind": "thumb",
+      "room": "cozinha",
+      "width": 480,
+      "height": 320,
+      "bytes": 28397
+    },
+    {
+      "file": "thumb-quarto.jpg",
+      "type": "image",
+      "kind": "thumb",
+      "room": "quarto",
+      "width": 480,
+      "height": 320,
+      "bytes": 22972
+    },
+    {
+      "file": "thumb-banheiro.jpg",
+      "type": "image",
+      "kind": "thumb",
+      "room": "banheiro",
+      "width": 480,
+      "height": 320,
+      "bytes": 22768
+    },
+    {
+      "file": "thumb-varanda.jpg",
+      "type": "image",
+      "kind": "thumb",
+      "room": "varanda",
+      "width": 480,
+      "height": 320,
+      "bytes": 27150
+    },
+    {
+      "file": "clip-fachada.mp4",
+      "type": "video",
+      "kind": "clip",
+      "room": "fachada",
+      "width": 720,
+      "height": 1280,
+      "duration": 4.0,
+      "fps": 30.0,
+      "frames": 120,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "clip-fachada-poster.jpg",
+      "bytes": 850437
+    },
+    {
+      "file": "clip-fachada-poster.jpg",
+      "type": "image",
+      "kind": "clip-poster",
+      "room": "fachada",
+      "width": 720,
+      "height": 1280,
+      "bytes": 117826
+    },
+    {
+      "file": "clip-sala.mp4",
+      "type": "video",
+      "kind": "clip",
+      "room": "sala",
+      "width": 720,
+      "height": 1280,
+      "duration": 4.0,
+      "fps": 30.0,
+      "frames": 120,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "clip-sala-poster.jpg",
+      "bytes": 813371
+    },
+    {
+      "file": "clip-sala-poster.jpg",
+      "type": "image",
+      "kind": "clip-poster",
+      "room": "sala",
+      "width": 720,
+      "height": 1280,
+      "bytes": 95093
+    },
+    {
+      "file": "clip-cozinha.mp4",
+      "type": "video",
+      "kind": "clip",
+      "room": "cozinha",
+      "width": 720,
+      "height": 1280,
+      "duration": 4.0,
+      "fps": 30.0,
+      "frames": 120,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "clip-cozinha-poster.jpg",
+      "bytes": 794713
+    },
+    {
+      "file": "clip-cozinha-poster.jpg",
+      "type": "image",
+      "kind": "clip-poster",
+      "room": "cozinha",
+      "width": 720,
+      "height": 1280,
+      "bytes": 101314
+    },
+    {
+      "file": "clip-quarto.mp4",
+      "type": "video",
+      "kind": "clip",
+      "room": "quarto",
+      "width": 720,
+      "height": 1280,
+      "duration": 4.0,
+      "fps": 30.0,
+      "frames": 120,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "clip-quarto-poster.jpg",
+      "bytes": 522902
+    },
+    {
+      "file": "clip-quarto-poster.jpg",
+      "type": "image",
+      "kind": "clip-poster",
+      "room": "quarto",
+      "width": 720,
+      "height": 1280,
+      "bytes": 69475
+    },
+    {
+      "file": "clip-banheiro.mp4",
+      "type": "video",
+      "kind": "clip",
+      "room": "banheiro",
+      "width": 720,
+      "height": 1280,
+      "duration": 4.0,
+      "fps": 30.0,
+      "frames": 120,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "clip-banheiro-poster.jpg",
+      "bytes": 540116
+    },
+    {
+      "file": "clip-banheiro-poster.jpg",
+      "type": "image",
+      "kind": "clip-poster",
+      "room": "banheiro",
+      "width": 720,
+      "height": 1280,
+      "bytes": 74479
+    },
+    {
+      "file": "clip-varanda.mp4",
+      "type": "video",
+      "kind": "clip",
+      "room": "varanda",
+      "width": 720,
+      "height": 1280,
+      "duration": 4.0,
+      "fps": 30.0,
+      "frames": 120,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "clip-varanda-poster.jpg",
+      "bytes": 855380
+    },
+    {
+      "file": "clip-varanda-poster.jpg",
+      "type": "image",
+      "kind": "clip-poster",
+      "room": "varanda",
+      "width": 720,
+      "height": 1280,
+      "bytes": 128955
+    },
+    {
+      "file": "tour.mp4",
+      "type": "video",
+      "kind": "tour",
+      "room": null,
+      "width": 720,
+      "height": 1280,
+      "duration": 14.0,
+      "fps": 30.0,
+      "frames": 420,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "tour-poster.jpg",
+      "bytes": 3387423
+    },
+    {
+      "file": "tour-poster.jpg",
+      "type": "image",
+      "kind": "tour-poster",
+      "room": null,
+      "width": 720,
+      "height": 1280,
+      "bytes": 118384
+    },
+    {
+      "file": "tour-wide.mp4",
+      "type": "video",
+      "kind": "tour-wide",
+      "room": null,
+      "width": 1280,
+      "height": 720,
+      "duration": 14.0,
+      "fps": 30.0,
+      "frames": 420,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio": false,
+      "poster": "tour-wide-poster.jpg",
+      "bytes": 3729906
+    },
+    {
+      "file": "tour-wide-poster.jpg",
+      "type": "image",
+      "kind": "tour-wide-poster",
+      "room": null,
+      "width": 1280,
+      "height": 720,
+      "bytes": 113768
+    }
+  ],
+  "total_bytes": 13539870
+}

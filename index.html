@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitese sistema de imóveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/sistema-a.css">
+<link rel="stylesheet" href="css/producao.css">
+<link rel="stylesheet" href="css/sistema-b.css">
+<link rel="stylesheet" href="css/negocio.css">
+</head>
+<body class="theme-light">
+<header class="hb-top">
+  <button class="hb-brand" data-go="site" aria-label="Habitese, ir para o site"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8.2 8 3l6 5.2V14H9.6v-3.6H6.4V14H2z" fill="currentColor"/></svg></i><span>Habitese</span></button>
+  <nav class="hb-seg" aria-label="Áreas do protótipo">
+    <button data-group="site">Site</button>
+    <button data-group="sistema">Sistema</button>
+    <button data-group="negocio">Negócio</button>
+  </nav>
+  <span class="demo-flag">Demonstração · dados de exemplo</span>
+  <button class="btn sm" data-tour="start">Tour guiado</button>
+</header>
+<div class="hb-shell no-side" id="hb-shell">
+  <aside class="hb-side" id="hb-side" hidden></aside>
+  <main class="hb-main" id="hb-main"></main>
+</div>
+<div class="hb-tour" id="hb-tour" hidden role="dialog" aria-label="Tour guiado">
+  <div><h4 id="hb-tour-t"></h4><p id="hb-tour-p"></p></div>
+  <div class="row"><button class="btn ghost sm" id="hb-tour-prev" data-tour="prev">Anterior</button><button class="btn sm" id="hb-tour-next" data-tour="next">Próximo</button><button class="btn ghost sm" data-tour="end" aria-label="Fechar tour">Fechar</button></div>
+  <div class="bar"><i id="hb-tour-bar"></i></div>
+</div>
+<div class="hb-toast" id="hb-toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/site.js"></script>
+<script src="js/sistema-a.js"></script>
+<script src="js/producao.js"></script>
+<script src="js/sistema-b.js"></script>
+<script src="js/negocio.js"></script>
+<script>HB.start();</script>
+</body>
+</html>
